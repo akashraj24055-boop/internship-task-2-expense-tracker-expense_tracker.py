@@ -6,60 +6,47 @@ CSV_FILE = Path(__file__).with_name("expenses.csv")
 
 def add_expense(description, amount):
     with open(CSV_FILE, "a", newline="") as file:
-            writer = csv.writer(file)
-                    writer.writerow([description, amount])
-                        print("Expense added successfully!")
+        writer = csv.writer(file)
+        writer.writerow([description, amount])
+
+    print("Expense added successfully!")
 
 
-                        def view_expenses():
-                            if not CSV_FILE.exists():
-                                    print("No expenses found!")
-                                            return
+def view_expenses():
+    if not CSV_FILE.exists():
+        print("No expenses found!")
+        return
 
-                                                with open(CSV_FILE, "r", newline="") as file:
-                                                        for description, amount in csv.reader(file):
-                                                                    print(f"{description} - Rs.{float(amount):.2f}")
+    with open(CSV_FILE, "r") as file:
+        reader = csv.reader(file)
 
-
-                                                                    def total_expenses():
-                                                                        total = 0
-                                                                            if CSV_FILE.exists():
-                                                                                    with open(CSV_FILE, "r", newline="") as file:
-                                                                                                for row in csv.reader(file):
-                                                                                                                if len(row) == 2:
-                                                                                                                                    total += float(row[1])
-
-                                                                                                                                        print("Total Expenses: Rs.", total)
+        for row in reader:
+            print(row)
 
 
-                                                                                                                                        def main():
-                                                                                                                                            while True:
-                                                                                                                                                    print("\n===== EXPENSE TRACKER =====")
-                                                                                                                                                            print("1. Add Expense")
-                                                                                                                                                                    print("2. View Expenses")
-                                                                                                                                                                            print("3. View Total Spent")
-                                                                                                                                                                                    print("4. Exit")
+def main():
+    while True:
+        print("\n1. Add Expense")
+        print("2. View Expenses")
+        print("3. Exit")
 
-                                                                                                                                                                                            choice = input("Enter choice: ")
+        choice = input("Enter your choice: ")
 
-                                                                                                                                                                                                    if choice == "1":
-                                                                                                                                                                                                                description = input("Enter description: ")
-                                                                                                                                                                                                                            amount = float(input("Enter amount: "))
-                                                                                                                                                                                                                                        add_expense(description, amount)
+        if choice == "1":
+            description = input("Enter description: ")
+            amount = input("Enter amount: ")
+            add_expense(description, amount)
 
-                                                                                                                                                                                                                                                elif choice == "2":
-                                                                                                                                                                                                                                                            view_expenses()
+        elif choice == "2":
+            view_expenses()
 
-                                                                                                                                                                                                                                                                    elif choice == "3":
-                                                                                                                                                                                                                                                                                total_expenses()
+        elif choice == "3":
+            print("Thank you!")
+            break
 
-                                                                                                                                                                                                                                                                                        elif choice == "4":
-                                                                                                                                                                                                                                                                                                    print("Thank you!")
-                                                                                                                                                                                                                                                                                                                break
-
-                                                                                                                                                                                                                                                                                                                        else:
-                                                                                                                                                                                                                                                                                                                                    print("Invalid choice!")
+        else:
+            print("Invalid choice!")
 
 
-                                                                                                                                                                                                                                                                                                                                    if __name__ == "__main__":
-                                                                                                                                                                                                                                                                                                                                        main()
+if __name__ == "__main__":
+    main()
